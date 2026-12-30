@@ -26,11 +26,37 @@ export function ArticlePage({ slug }: Readonly<{ slug: string }>) {
           <div className="h-56 rounded-2xl bg-brand-soft p-4">
             <GearArt kind={article.art} color={article.color} />
           </div>
-          {article.body[locale].map((paragraph) => (
-            <p key={paragraph} className="leading-relaxed">
-              {paragraph}
-            </p>
-          ))}
+          {article.body[locale].map((line) =>
+            line.startsWith("## ") ? (
+              <h2 key={line} className="pt-2 text-xl font-bold">
+                {line.slice(3)}
+              </h2>
+            ) : (
+              <p key={line} className="leading-relaxed">
+                {line}
+              </p>
+            ),
+          )}
+          {article.sources && (
+            <section className="border-t border-line pt-4 text-sm">
+              <h2 className="font-bold">{t("guide.sources")}</h2>
+              <p className="text-muted">{t("guide.sourcesNote")}</p>
+              <ul>
+                {article.sources.map((source) => (
+                  <li key={source.url}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center font-semibold text-brand underline"
+                    >
+                      {source.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </>
       )}
     </article>

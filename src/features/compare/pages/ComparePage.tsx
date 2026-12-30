@@ -6,51 +6,26 @@ import Link from "next/link"
 import { GearArt } from "@/components/custom/GearArt"
 import { MarketplaceButton } from "@/components/custom/MarketplaceButton"
 import { ScoreBadge } from "@/components/custom/ScoreBadge"
-import { MARKETPLACES, MAX_COMPARE } from "@/lib/constants"
+import { MARKETPLACES } from "@/lib/constants"
 import type { RankedProduct } from "@/lib/types"
 import { formatRupiah } from "@/lib/utils"
 import { useGearContext } from "@/providers/GearProvider"
 import { useGetProducts } from "@/services/products/list/get"
 import { CompareTable } from "../components/CompareTable"
+import { ProductPicker } from "../components/ProductPicker"
 
 export function ComparePage() {
   const { t } = useTranslation()
   const { data = [] } = useGetProducts()
-  const { compareIds, addCompare, removeCompare } = useGearContext()
+  const { compareIds, removeCompare } = useGearContext()
   const selected = compareIds.map((id) => data.find((p) => p.id === id)).filter((p): p is RankedProduct => Boolean(p))
-  // only the same kind of gear can be compared
-  const first = selected[0]
-  const available = data.filter(
-    (p) => !compareIds.includes(p.id) && (!first || (p.category === first.category && p.type === first.type)),
-  )
-
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-extrabold">{t("compare.title")}</h1>
-          <p className="text-sm text-muted">{t("compare.subtitle")}</p>
-        </div>
-        {selected.length < MAX_COMPARE && (
-          <label className="text-sm font-semibold">
-            <span className="sr-only">{t("compare.add")}</span>
-            <select
-              value=""
-              onChange={(event) => addCompare(event.target.value)}
-              className="min-h-11 max-w-full rounded-lg border border-brand bg-surface px-3 text-brand"
-            >
-              <option value="" disabled>
-                + {t("compare.add")}
-              </option>
-              {available.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.brand} {p.model}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+      <div className="mb-4">
+        <h1 className="text-3xl font-extrabold">{t("compare.title")}</h1>
+        <p className="text-sm text-muted">{t("compare.subtitle")}</p>
       </div>
+      <ProductPicker products={data} selected={selected} />
 
       {!selected.length ? (
         <p className="py-16 text-center text-muted">{t("compare.empty")}</p>

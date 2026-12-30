@@ -5,13 +5,26 @@ export type Localized = Record<Locale, string>
 export type CategorySlug =
   "padel" | "pickleball" | "tennis" | "badminton" | "pilates" | "running" | "yoga" | "gym" | "football" | "futsal"
 
-export type GearType = "racket" | "shoes" | "balls" | "bags" | "accessories"
+export type GearType = "racket" | "protector" | "shoes" | "balls" | "court" | "bags"
 
 export type PlayerLevel = "beginner" | "intermediate" | "advanced"
 
 export type Marketplace = "shopee" | "tokopedia" | "blibli"
 
-export type ArtKind = "padel" | "paddle" | "tennis" | "badminton" | "mat" | "shoe" | "ball" | "bag" | "grip"
+export type ArtKind =
+  | "padel"
+  | "paddle"
+  | "tennis"
+  | "badminton"
+  | "mat"
+  | "shoe"
+  | "ball"
+  | "bag"
+  | "grip"
+  | "protector"
+  | "bottle"
+  | "towel"
+  | "shirt"
 
 export interface Product {
   id: string

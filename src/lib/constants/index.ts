@@ -19,7 +19,7 @@ export const CATEGORIES: { slug: CategorySlug; name: string; art: ArtKind; color
   { slug: "futsal", name: "Futsal", art: "ball", color: "#eab308" },
 ]
 
-export const GEAR_TYPES: GearType[] = ["racket", "shoes", "balls", "bags", "accessories"]
+export const GEAR_TYPES: GearType[] = ["racket", "protector", "shoes", "balls", "court", "bags"]
 
 export const MARKETPLACES: { key: Marketplace; name: string; searchUrl: string }[] = [
   { key: "shopee", name: "Shopee", searchUrl: "https://shopee.co.id/search?keyword=" },

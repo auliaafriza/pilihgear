@@ -8,6 +8,7 @@ interface GearContextData {
   wishlistIds: string[]
   addCompare: (id: string) => boolean
   removeCompare: (id: string) => void
+  clearCompare: () => void
   toggleWishlist: (id: string) => void
 }
 
@@ -63,14 +64,15 @@ function GearProvider({ children }: Readonly<{ children: ReactNode }>) {
     [compareIds],
   )
   const removeCompare = useCallback((id: string) => setCompareIds((ids) => ids.filter((item) => item !== id)), [])
+  const clearCompare = useCallback(() => setCompareIds([]), [])
   const toggleWishlist = useCallback(
     (id: string) => setWishlistIds((ids) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])),
     [],
   )
 
   const value = useMemo(
-    () => ({ compareIds, wishlistIds, addCompare, removeCompare, toggleWishlist }),
-    [compareIds, wishlistIds, addCompare, removeCompare, toggleWishlist],
+    () => ({ compareIds, wishlistIds, addCompare, removeCompare, clearCompare, toggleWishlist }),
+    [compareIds, wishlistIds, addCompare, removeCompare, clearCompare, toggleWishlist],
   )
 
   return <GearContext.Provider value={value}>{children}</GearContext.Provider>

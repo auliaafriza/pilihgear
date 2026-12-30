@@ -5,8 +5,9 @@ const SEARCH_KEYWORDS: Record<Product["type"], string> = {
   racket: "raket",
   shoes: "sepatu olahraga",
   balls: "bola",
+  protector: "protektor",
+  court: "perlengkapan lapangan",
   bags: "tas olahraga",
-  accessories: "aksesoris olahraga",
 }
 
 /** Affiliate link when configured, otherwise a plain (non-affiliate) marketplace search. */

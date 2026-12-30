@@ -74,6 +74,30 @@ const SHAPES: Record<ArtKind, (color: string) => ReactElement> = {
       <path d="M32 40c20 8 24 34 12 50M88 40c-20 8-24 34-12 50" fill="none" stroke="#fff" strokeWidth="4" />
     </g>
   ),
+  protector: (color) => (
+    <g>
+      <path d="M36 16h48l-6 44 6 44H36l6-44Z" fill={color} />
+      <ellipse cx="60" cy="60" rx="14" ry="20" fill="none" stroke={DARK} strokeWidth="5" />
+    </g>
+  ),
+  bottle: (color) => (
+    <g>
+      <rect x="50" y="10" width="20" height="14" rx="3" fill={DARK} />
+      <path d="M46 24h28l8 16v62c0 5-4 8-8 8H46c-4 0-8-3-8-8V40Z" fill={color} />
+      <rect x="38" y="58" width="44" height="22" fill="#fff" opacity=".3" />
+    </g>
+  ),
+  towel: (color) => (
+    <g>
+      <rect x="30" y="18" width="60" height="86" rx="8" fill={color} />
+      <path d="M30 82h60M30 92h60" stroke="#fff" strokeWidth="4" />
+    </g>
+  ),
+  shirt: (color) => (
+    <g>
+      <path d="M42 18 18 34l12 22 8-5v52h44V51l8 5 12-22-24-16c-4 14-32 14-36 0Z" fill={color} />
+    </g>
+  ),
   bag: (color) => (
     <g>
       <path d="M42 44c0-28 36-28 36 0" fill="none" stroke={DARK} strokeWidth="6" />

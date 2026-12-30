@@ -7,6 +7,7 @@ import Link from "next/link"
 import { GearArt } from "@/components/custom/GearArt"
 import { ProductCard } from "@/components/custom/ProductCard"
 import { Button } from "@/components/ui/button"
+import { Select } from "@/components/ui/select"
 import { CATEGORIES, GEAR_TYPES } from "@/lib/constants"
 import type { CategorySlug } from "@/lib/types"
 import { cn } from "@/lib/utils"
@@ -92,17 +93,13 @@ export function CategoryPage({ slug }: Readonly<{ slug: CategorySlug }>) {
                 </p>
                 <label className="flex items-center gap-2 text-sm">
                   {t("category.sort")}
-                  <select
-                    value={filters.sort}
-                    onChange={(event) => update({ sort: event.target.value as SortKey })}
-                    className="min-h-11 rounded-lg border border-line bg-surface px-2"
-                  >
+                  <Select value={filters.sort} onChange={(event) => update({ sort: event.target.value as SortKey })}>
                     {SORT_KEYS.map((key) => (
                       <option key={key} value={key}>
                         {t(`category.${key}`)}
                       </option>
                     ))}
-                  </select>
+                  </Select>
                 </label>
               </div>
               {filtered.length ? (

@@ -1,6 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react"
 
 import { ComparePage } from "@/features/compare/pages/ComparePage"
+import { ArticlePage } from "@/features/guide/pages/ArticlePage"
 import { GuidePage } from "@/features/guide/pages/GuidePage"
 import { ProductPage } from "@/features/product/pages/ProductPage"
 import { CategoryPage } from "@/features/sports/pages/CategoryPage"
@@ -13,16 +14,36 @@ jest.mock("@/api/apiApp", () => ({ apiApp: { get: jest.fn(() => new Promise(() =
 beforeEach(() => window.localStorage.clear())
 
 describe("ComparePage", () => {
-  it("shows three default rackets and hides the add control", () => {
+  it("shows three default rackets and locks the product step", () => {
     renderWithApp(<ComparePage />)
     expect(screen.getAllByRole("button", { name: /^Remove / })).toHaveLength(3)
-    expect(screen.queryByRole("combobox")).not.toBeInTheDocument()
+    expect(screen.getByRole("combobox", { name: /Product name/ })).toBeDisabled()
   })
 
   it("shows the empty state after removing everything", () => {
     renderWithApp(<ComparePage />)
     screen.getAllByRole("button", { name: /^Remove / }).forEach((button) => fireEvent.click(button))
     expect(screen.getByText("Pick a product to start comparing.")).toBeInTheDocument()
+  })
+
+  it("picks sport, then gear type, then product", () => {
+    window.localStorage.setItem("pg-compare", "[]")
+    renderWithApp(<ComparePage />)
+    const sport = screen.getByRole("combobox", { name: /Sport/ })
+    const gear = screen.getByRole("combobox", { name: /Gear type/ })
+    const product = screen.getByRole("combobox", { name: /Product name/ })
+    expect(gear).toBeDisabled()
+    expect(product).toBeDisabled()
+    fireEvent.change(sport, { target: { value: "badminton" } })
+    fireEvent.change(gear, { target: { value: "protector" } })
+    fireEvent.change(product, { target: { value: "badminton-knee-guard" } })
+    expect(screen.getByRole("heading", { name: "Arena Badminton Knee Guard" })).toBeInTheDocument()
+  })
+
+  it("clears the comparison when the sport changes", () => {
+    renderWithApp(<ComparePage />)
+    fireEvent.change(screen.getByRole("combobox", { name: /Sport/ }), { target: { value: "tennis" } })
+    expect(screen.queryByRole("table")).not.toBeInTheDocument()
   })
 
   it("ignores corrupted storage", () => {
@@ -35,7 +56,7 @@ describe("ComparePage", () => {
 describe("CategoryPage", () => {
   it("filters by gear type", () => {
     renderWithApp(<CategoryPage slug="padel" />)
-    expect(screen.getByRole("status")).toHaveTextContent("9 products")
+    expect(screen.getByRole("status")).toHaveTextContent("14 products")
     fireEvent.click(screen.getByRole("button", { name: "Balls" }))
     expect(screen.getByRole("status")).toHaveTextContent("1 product")
   })
@@ -88,5 +109,12 @@ describe("GuidePage", () => {
     expect(screen.getByText("String Tension: Power or Control")).toBeInTheDocument()
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "zzz" } })
     expect(screen.getByText("No articles found.")).toBeInTheDocument()
+  })
+})
+
+describe("ArticlePage", () => {
+  it("links to its sources", () => {
+    renderWithApp(<ArticlePage slug="badminton-rules" />)
+    expect(screen.getByRole("link", { name: "Olympics.com: Badminton guide" })).toHaveAttribute("rel", "noopener noreferrer")
   })
 })
